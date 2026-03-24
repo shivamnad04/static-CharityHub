@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donate Now - CharityHub</title>
+    <link rel="stylesheet" href="/style/donation.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="container">
+        <div class="logo">🤝 CharityHub</div>
+        <button class="close-btn" onclick="window.close()">✕ Close</button>
+      </div>
+    </nav>
+
+    <div class="container main-content">
+      <!-- Cause Details Sidebar -->
+      <div class="donation-wrapper">
+        <div class="cause-sidebar">
+          <div class="cause-header">
+            <div class="cause-emoji" id="causeEmoji">🌍</div>
+            <h2 id="causeTitleSidebar">Loading...</h2>
+            <p class="org-name" id="orgNameSidebar">Loading...</p>
+          </div>
+
+          <div class="progress-section">
+            <div class="progress-stats">
+              <div class="stat">
+                <span class="label">Goal</span>
+                <span class="value" id="goalSidebar">$0</span>
+              </div>
+              <div class="stat">
+                <span class="label">Raised</span>
+                <span class="value" id="raisedSidebar">$0</span>
+              </div>
+              <div class="stat">
+                <span class="label">Progress</span>
+                <span class="value" id="progressSidebar">0%</span>
+              </div>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFillSidebar"></div>
+            </div>
+          </div>
+
+          <div class="description-box">
+            <h4>About this campaign</h4>
+            <p id="descriptionSidebar">Loading...</p>
+          </div>
+
+          <div class="impact-box">
+            <h4>📊 Campaign Details</h4>
+            <div class="detail-row">
+              <span>Contact:</span>
+              <span id="emailSidebar">Loading...</span>
+            </div>
+            <div class="detail-row">
+              <span>Created:</span>
+              <span id="dateSidebar">Loading...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donation Form -->
+        <div class="donation-form-wrapper">
+          <!-- Progress Steps -->
+          <div class="donation-progress">
+            <div class="progress-step active" id="donationStep1">
+              <div class="step-circle">1</div>
+              <div class="step-label">Amount</div>
+            </div>
+            <div class="progress-dot"></div>
+            <div class="progress-step" id="donationStep2">
+              <div class="step-circle">2</div>
+              <div class="step-label">Your Details</div>
+            </div>
+            <div class="progress-dot"></div>
+            <div class="progress-step" id="donationStep3">
+              <div class="step-circle">3</div>
+              <div class="step-label">Payment</div>
+            </div>
+            <div class="progress-dot"></div>
+            <div class="progress-step" id="donationStep4">
+              <div class="step-circle">✓</div>
+              <div class="step-label">Confirmed</div>
+            </div>
+          </div>
+
+          <form id="donationForm" class="donation-form">
+            <!-- Step 1: Amount Selection -->
+            <div class="donation-step active" id="stepAmount">
+              <h2>Select Donation Amount</h2>
+
+              <div class="amount-presets">
+                <button type="button" class="amount-btn" data-amount="10">
+                  <span class="amount">$10</span>
+                  <span class="text">Helps 5 people</span>
+                </button>
+                <button type="button" class="amount-btn" data-amount="25">
+                  <span class="amount">$25</span>
+                  <span class="text">Helps 15 people</span>
+                </button>
+                <button type="button" class="amount-btn" data-amount="50">
+                  <span class="amount">$50</span>
+                  <span class="text">Helps 30 people</span>
+                </button>
+                <button type="button" class="amount-btn" data-amount="100">
+                  <span class="amount">$100</span>
+                  <span class="text">Helps 60 people</span>
+                </button>
+              </div>
+
+              <div class="custom-amount">
+                <label>Or enter custom amount</label>
+                <div class="input-group">
+                  <span class="currency">$</span>
+                  <input
+                    type="number"
+                    id="customAmount"
+                    placeholder="250"
+                    min="1"
+                    step="1"
+                  />
+                </div>
+              </div>
+
+              <div class="donation-summary">
+                <div class="summary-row">
+                  <span>Donation Amount:</span>
+                  <span
+                    id="summaryAmount"
+                    style="font-weight: bold; color: #667eea"
+                    >$0</span
+                  >
+                </div>
+                <div class="summary-row">
+                  <span>Platform Fee (2%):</span>
+                  <span id="summaryFee">$0</span>
+                </div>
+                <div
+                  class="summary-row"
+                  style="
+                    border-top: 2px solid #e0e0e0;
+                    padding-top: 0.75rem;
+                    margin-top: 0.75rem;
+                  "
+                >
+                  <strong>Total:</strong>
+                  <strong
+                    id="summaryTotal"
+                    style="color: #667eea; font-size: 1.1rem"
+                    >$0</strong
+                  >
+                </div>
+              </div>
+
+              <div class="donation-actions">
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="window.close()"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  class="btn-primary"
+                  onclick="nextDonationStep(1)"
+                >
+                  Continue →
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Donor Details -->
+            <div class="donation-step" id="stepDetails">
+              <h2>Your Information</h2>
+
+              <div class="form-group">
+                <label for="donorName">Full Name *</label>
+                <input
+                  type="text"
+                  id="donorName"
+                  name="donorName"
+                  required
+                  placeholder="John Doe"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="donorEmail">Email Address *</label>
+                <input
+                  type="email"
+                  id="donorEmail"
+                  name="donorEmail"
+                  required
+                  placeholder="john@example.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="donorPhone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="donorPhone"
+                  name="donorPhone"
+                  placeholder="+1 (555) 000-0000"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input
+                    type="checkbox"
+                    id="anonymousDonation"
+                    name="anonymousDonation"
+                  />
+                  Make this donation anonymous
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input
+                    type="checkbox"
+                    id="receiveUpdates"
+                    name="receiveUpdates"
+                    checked
+                  />
+                  Send me campaign updates via email
+                </label>
+              </div>
+
+              <div class="donation-actions">
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="prevDonationStep(2)"
+                >
+                  ← Back
+                </button>
+                <button
+                  type="button"
+                  class="btn-primary"
+                  onclick="nextDonationStep(2)"
+                >
+                  Continue →
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Payment Method -->
+            <div class="donation-step" id="stepPayment">
+              <h2>Select Payment Method</h2>
+
+              <div class="payment-methods">
+                <label class="payment-option">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="credit-card"
+                    checked
+                  />
+                  <div class="payment-card">
+                    <span class="icon">💳</span>
+                    <span class="method">Credit / Debit Card</span>
+                  </div>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="paypal" />
+                  <div class="payment-card">
+                    <span class="icon">🅿️</span>
+                    <span class="method">PayPal</span>
+                  </div>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="apple-pay" />
+                  <div class="payment-card">
+                    <span class="icon">🍎</span>
+                    <span class="method">Apple Pay</span>
+                  </div>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="google-pay" />
+                  <div class="payment-card">
+                    <span class="icon">🔵</span>
+                    <span class="method">Google Pay</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Credit Card Fields -->
+              <div id="creditCardFields" class="payment-fields">
+                <div class="form-group">
+                  <label for="cardNumber">Card Number *</label>
+                  <input
+                    type="text"
+                    id="cardNumber"
+                    placeholder="4111 1111 1111 1111"
+                    maxlength="19"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="cardExpiry">Expiry Date *</label>
+                    <input
+                      type="text"
+                      id="cardExpiry"
+                      placeholder="MM/YY"
+                      maxlength="5"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="cardCVC">CVC *</label>
+                    <input
+                      type="text"
+                      id="cardCVC"
+                      placeholder="123"
+                      maxlength="3"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="payment-info">
+                <p><strong>ℹ️ Demo Credit Card</strong></p>
+                <p>Number: 4111 1111 1111 1111</p>
+                <p>CVC: Any 3 digits</p>
+              </div>
+
+              <div class="donation-actions">
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="prevDonationStep(3)"
+                >
+                  ← Back
+                </button>
+                <button
+                  type="button"
+                  class="btn-primary"
+                  onclick="processDonation(this)"
+                >
+                  Complete Donation
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4: Confirmation -->
+            <div class="donation-step" id="stepConfirmation">
+              <div class="confirmation-container">
+                <div class="success-icon">✅</div>
+                <h2>Thank You!</h2>
+                <p>Your donation has been received successfully</p>
+
+                <div class="confirmation-details">
+                  <div class="detail-row">
+                    <span>Campaign:</span>
+                    <strong id="confirmCauseName">Loading...</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Donation Amount:</span>
+                    <strong id="confirmAmount">$0</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Total (with fee):</span>
+                    <strong id="confirmTotal">$0</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Transaction ID:</span>
+                    <strong id="confirmTransactionId">TXN-000000</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Date & Time:</span>
+                    <strong id="confirmDateTime">Loading...</strong>
+                  </div>
+                </div>
+
+                <div class="receipt-actions">
+                  <button
+                    type="button"
+                    class="btn-primary"
+                    onclick="downloadReceipt()"
+                  >
+                    📥 Download Receipt
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-secondary"
+                    onclick="window.close()"
+                  >
+                    Close
+                  </button>
+                </div>
+
+                <div class="share-box">
+                  <p>👥 Share your donation to inspire others</p>
+                  <div class="share-buttons">
+                    <button class="share-btn" title="Share on Twitter">
+                      𝕏
+                    </button>
+                    <button class="share-btn" title="Share on Facebook">
+                      📘
+                    </button>
+                    <button class="share-btn" title="Copy donation link">
+                      📋
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 CharityHub. Secure & transparent donations.</p>
+    </footer>
+
+    <script src="/js/donation.js"></script>
+  </body>
+</html>

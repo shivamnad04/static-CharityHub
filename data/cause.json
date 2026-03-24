@@ -1,0 +1,68 @@
+[
+  {
+    "causeName": "Clean Water Initiative",
+    "description": "Providing clean drinking water to rural communities in Africa.",
+    "organizationName": "Global Water Foundation",
+    "category": "Water",
+    "categoryEmoji": "🌍",
+    "goalAmount": 50000,
+    "raisedAmount": 32000,
+    "contactEmail": "contact@globalwater.com",
+    "createdDate": "2025-01-15T10:00:00Z"
+  },
+  {
+    "causeName": "Education for All",
+    "description": "Building schools and providing quality education to underprivileged children.",
+    "organizationName": "Hope Education Trust",
+    "category": "Education",
+    "categoryEmoji": "📚",
+    "goalAmount": 100000,
+    "raisedAmount": 78500,
+    "contactEmail": "info@hopeedu.com",
+    "createdDate": "2025-01-20T10:00:00Z"
+  },
+  {
+    "causeName": "Healthcare Access",
+    "description": "Delivering essential medical care and medicines to remote areas.",
+    "organizationName": "Medical Relief International",
+    "category": "Healthcare",
+    "categoryEmoji": "🏥",
+    "goalAmount": 75000,
+    "raisedAmount": 45200,
+    "contactEmail": "help@medicalrelief.com",
+    "createdDate": "2025-02-01T10:00:00Z"
+  },
+  {
+    "causeName": "Environmental Conservation",
+    "description": "Protecting forests and wildlife habitats for future generations.",
+    "organizationName": "Earth Guardians",
+    "category": "Environment",
+    "categoryEmoji": "🌱",
+    "goalAmount": 60000,
+    "raisedAmount": 41300,
+    "contactEmail": "save@earthguardians.com",
+    "createdDate": "2025-02-10T10:00:00Z"
+  },
+  {
+    "causeName": "Hunger Relief Program",
+    "description": "Delivering nutritious meals to families facing food insecurity.",
+    "organizationName": "Food for Tomorrow",
+    "category": "Hunger",
+    "categoryEmoji": "🍲",
+    "goalAmount": 40000,
+    "raisedAmount": 28900,
+    "contactEmail": "donate@foodfortomorrow.com",
+    "createdDate": "2025-02-15T10:00:00Z"
+  },
+  {
+    "causeName": "Housing for Homeless",
+    "description": "Providing safe shelter and support services to homeless individuals.",
+    "organizationName": "Shelter Works NGO",
+    "category": "Housing",
+    "categoryEmoji": "🏠",
+    "goalAmount": 80000,
+    "raisedAmount": 55600,
+    "contactEmail": "support@shelterworks.com",
+    "createdDate": "2025-02-20T10:00:00Z"
+  }
+]

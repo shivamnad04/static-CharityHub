@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Causes - CharityHub</title>
+    <link rel="stylesheet" href="/style/causes.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="container">
+        <div class="logo">🤝 CharityHub</div>
+        <ul class="nav-links">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/causes.html">Browse Causes</a></li>
+          <li><a href="/about.html">About Us</a></li>
+        </ul>
+        <button class="btn-primary">
+          <a
+            href="/raise-funds.html"
+            style="color: white; text-decoration: none"
+            >Raise Funds</a
+          >
+        </button>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="causes-header">
+      <div class="container">
+        <h1>🎯 Browse All Causes</h1>
+        <p>Find a cause you care about and make your impact today!</p>
+      </div>
+    </section>
+
+    <!-- Search & Filter Section -->
+    <section class="search-filter">
+      <div class="container">
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search causes by name or description..."
+            class="search-input"
+          />
+          <button
+            class="clear-search-btn"
+            id="clearSearchBtn"
+            style="display: none"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-group">
+            <label>Sort By:</label>
+            <select id="sortFilter" class="sort-select">
+              <option value="newest">Newest First</option>
+              <option value="most-funded">Most Funded</option>
+              <option value="least-funded">Least Funded</option>
+              <option value="closest-goal">Closest to Goal</option>
+            </select>
+          </div>
+
+          <div class="filter-chips">
+            <label>Filter by Category:</label>
+            <div class="chips-container" id="categoryChips">
+              <!-- Category chips will be generated here -->
+            </div>
+          </div>
+        </div>
+
+        <div class="results-info">
+          <p>Showing <span id="resultCount">0</span> causes</p>
+          <button class="reset-filters-btn" id="resetFiltersBtn">
+            Reset All Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Causes Grid -->
+    <section class="causes-list">
+      <div class="container">
+        <div class="causes-grid" id="causesGrid">
+          <!-- Causes will be dynamically loaded here -->
+        </div>
+
+        <div
+          id="noResults"
+          style="display: none; text-align: center; padding: 3rem"
+        >
+          <p style="font-size: 1.2rem; color: #999">
+            😢 No causes found matching your search. Try adjusting your filters!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        &copy; 2025 CharityHub. All rights reserved. | Empowering positive
+        change through collective action.
+      </p>
+      <p style="margin-top: 1rem; font-size: 0.9rem">
+        Contact: info@charityhub.com | Privacy Policy | Terms of Service
+      </p>
+    </footer>
+
+    <script src="/js/causes.js"></script>
+  </body>
+</html>

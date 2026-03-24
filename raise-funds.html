@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raise Funds - CharityHub</title>
+    <link rel="stylesheet" href="/style/raise-funds.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="container">
+        <div class="logo">🤝 CharityHub</div>
+        <ul class="nav-links" style="flex: 1; margin: 0 2rem">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/causes.html">Browse Causes</a></li>
+          <li><a href="/about.html">About Us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container main-content">
+      <div class="raise-funds-wrapper">
+        <!-- Progress Steps -->
+        <div class="progress-container">
+          <div class="progress-step active" id="step1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Basic Info</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" id="step2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Financial Details</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" id="step3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Verification</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step" id="step4">
+            <div class="step-circle">✓</div>
+            <div class="step-label">Complete</div>
+          </div>
+        </div>
+
+        <!-- Form Container -->
+        <form id="raiseFundsForm" class="raise-funds-form">
+          <!-- Step 1: Basic Information -->
+          <div class="form-step active" id="formStep1">
+            <h2>Step 1: Basic Information</h2>
+            <p class="step-description">
+              Tell us about the cause you want to raise funds for
+            </p>
+
+            <div class="form-group">
+              <label for="causeName">Cause Name *</label>
+              <input
+                type="text"
+                id="causeName"
+                name="causeName"
+                required
+                placeholder="e.g., Clean Water Initiative"
+                maxlength="100"
+              />
+              <span class="char-count"
+                ><span id="causeNameCount">0</span>/100</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="description">Description *</label>
+              <textarea
+                id="description"
+                name="description"
+                required
+                placeholder="Describe your cause in detail..."
+                rows="5"
+                maxlength="500"
+              ></textarea>
+              <span class="char-count"
+                ><span id="descriptionCount">0</span>/500</span
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="categoryEmoji">Select Category *</label>
+                <div class="emoji-selector">
+                  <input
+                    type="text"
+                    id="categoryEmoji"
+                    name="categoryEmoji"
+                    placeholder="Choose emoji"
+                    readonly
+                    required
+                  />
+                  <input type="hidden" id="category" name="category" />
+                  <div class="emoji-picker">
+                    <button
+                      type="button"
+                      class="emoji-btn"
+                      data-emoji="🌍"
+                      data-category="Water"
+                    >
+                      🌍 Water
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-btn"
+                      data-emoji="📚"
+                      data-category="Education"
+                    >
+                      📚 Education
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-btn"
+                      data-emoji="🏥"
+                      data-category="Healthcare"
+                    >
+                      🏥 Healthcare
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-btn"
+                      data-emoji="🌱"
+                      data-category="Environment"
+                    >
+                      🌱 Environment
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-btn"
+                      data-emoji="🍲"
+                      data-category="Hunger"
+                    >
+                      🍲 Hunger
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-btn"
+                      data-emoji="🏠"
+                      data-category="Housing"
+                    >
+                      🏠 Housing
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-btn"
+                      data-emoji="👨‍👩‍👧‍👦"
+                      data-category="Community"
+                    >
+                      👨‍👩‍👧‍👦 Community
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-btn"
+                      data-emoji="💚"
+                      data-category="General"
+                    >
+                      💚 General
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="organizationName">Organization Name *</label>
+                <input
+                  type="text"
+                  id="organizationName"
+                  name="organizationName"
+                  required
+                  placeholder="Your organization name"
+                  maxlength="100"
+                />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn-secondary"
+                onclick="location.href = '/index.html'"
+              >
+                Cancel
+              </button>
+              <button type="button" class="btn-primary" onclick="nextStep(1)">
+                Next →
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Financial Details -->
+          <div class="form-step" id="formStep2">
+            <h2>Step 2: Financial Details</h2>
+            <p class="step-description">Set your fundraising goals</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="goalAmount">Fundraising Goal ($) *</label>
+                <input
+                  type="number"
+                  id="goalAmount"
+                  name="goalAmount"
+                  required
+                  placeholder="50000"
+                  min="100"
+                  max="1000000"
+                />
+                <small>Minimum: $100, Maximum: $1,000,000</small>
+              </div>
+
+              <div class="form-group">
+                <label for="raisedAmount">Currently Raised ($)</label>
+                <input
+                  type="number"
+                  id="raisedAmount"
+                  name="raisedAmount"
+                  placeholder="0"
+                  min="0"
+                />
+                <small>Leave empty if starting new</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="deadline">Campaign Deadline *</label>
+              <input type="date" id="deadline" name="deadline" required />
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail">Contact Email *</label>
+              <input
+                type="email"
+                id="contactEmail"
+                name="contactEmail"
+                required
+                placeholder="contact@organization.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contactPhone">Contact Phone *</label>
+              <input
+                type="tel"
+                id="contactPhone"
+                name="contactPhone"
+                required
+                placeholder="+1 (555) 000-0000"
+              />
+            </div>
+
+            <div class="info-box">
+              <strong>💡 Tip:</strong> Set realistic goals based on your cause
+              impact and timeline.
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" onclick="prevStep(2)">
+                ← Back
+              </button>
+              <button type="button" class="btn-primary" onclick="nextStep(2)">
+                Next →
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Verification -->
+          <div class="form-step" id="formStep3">
+            <h2>Step 3: Verification & Compliance</h2>
+            <p class="step-description">
+              Complete the verification process to activate your campaign
+            </p>
+
+            <div class="verification-container">
+              <!-- Document Verification -->
+              <div class="verification-item">
+                <div class="verification-header">
+                  <div class="verification-icon" id="docIcon">📄</div>
+                  <div class="verification-info">
+                    <h3>Organization Documents</h3>
+                    <p>
+                      Upload NGO registration or Certificate of Incorporation
+                    </p>
+                  </div>
+                  <div class="verification-status" id="docStatus">
+                    Not verified
+                  </div>
+                </div>
+                <div class="verification-content">
+                  <input
+                    type="file"
+                    id="orgDocument"
+                    name="orgDocument"
+                    accept=".pdf,.doc,.docx,.jpg,.png"
+                  />
+                  <small>Accepted: PDF, DOC, DOCX, JPG, PNG (Max 5MB)</small>
+                  <button
+                    type="button"
+                    class="btn-verify"
+                    onclick="verifyDocument()"
+                  >
+                    Verify Document
+                  </button>
+                </div>
+              </div>
+
+              <!-- Identity Verification -->
+              <div class="verification-item">
+                <div class="verification-header">
+                  <div class="verification-icon" id="idIcon">🆔</div>
+                  <div class="verification-info">
+                    <h3>Identity Verification</h3>
+                    <p>Verify your identity with government-issued ID</p>
+                  </div>
+                  <div class="verification-status" id="idStatus">
+                    Not verified
+                  </div>
+                </div>
+                <div class="verification-content">
+                  <input
+                    type="file"
+                    id="identityProof"
+                    name="identityProof"
+                    accept=".pdf,.jpg,.png"
+                  />
+                  <small>Accepted: PDF, JPG, PNG (Max 5MB)</small>
+                  <button
+                    type="button"
+                    class="btn-verify"
+                    onclick="verifyIdentity()"
+                  >
+                    Verify Identity
+                  </button>
+                </div>
+              </div>
+
+              <!-- Email Verification -->
+              <div class="verification-item">
+                <div class="verification-header">
+                  <div class="verification-icon" id="emailIcon">📧</div>
+                  <div class="verification-info">
+                    <h3>Email Verification</h3>
+                    <p>Verify your contact email address</p>
+                  </div>
+                  <div class="verification-status" id="emailStatus">
+                    Not verified
+                  </div>
+                </div>
+                <div class="verification-content">
+                  <input
+                    type="email"
+                    id="verificationEmail"
+                    placeholder="Enter verification code"
+                  />
+                  <small>A verification code will be sent to your email</small>
+                  <button
+                    type="button"
+                    class="btn-verify"
+                    onclick="sendVerificationCode()"
+                  >
+                    Send Verification Code
+                  </button>
+                </div>
+              </div>
+
+              <!-- Terms & Conditions -->
+              <div class="verification-item">
+                <div class="verification-header">
+                  <div class="verification-icon">⚖️</div>
+                  <div class="verification-info">
+                    <h3>Terms & Conditions</h3>
+                    <p>Agree to our platform terms</p>
+                  </div>
+                  <div class="verification-status" id="termsStatus">
+                    Not agreed
+                  </div>
+                </div>
+                <div class="verification-content">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="agreeTerms" name="agreeTerms" />
+                    I agree to CharityHub's Terms of Service and Privacy Policy
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="agreeData" name="agreeData" />
+                    I certify that the information provided is accurate and
+                    complete
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="verification-summary">
+              <h4>Verification Status:</h4>
+              <div class="status-bar">
+                <div class="status-progress" id="statusProgress"></div>
+              </div>
+              <p
+                id="statusText"
+                style="text-align: center; color: #999; margin-top: 0.5rem"
+              >
+                0/4 items verified
+              </p>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" onclick="prevStep(3)">
+                ← Back
+              </button>
+              <button
+                type="button"
+                class="btn-primary"
+                onclick="submitForm()"
+                id="submitBtn"
+                disabled
+              >
+                Submit & Launch Campaign
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Success -->
+          <div class="form-step" id="formStep4">
+            <div class="success-container">
+              <div class="success-icon">✅</div>
+              <h2>Campaign Created Successfully!</h2>
+              <p>Your fundraising campaign is now live on CharityHub</p>
+
+              <div class="success-details">
+                <div class="detail-item">
+                  <strong>Campaign Name:</strong>
+                  <span id="successCauseName"></span>
+                </div>
+                <div class="detail-item">
+                  <strong>Organization:</strong>
+                  <span id="successOrganization"></span>
+                </div>
+                <div class="detail-item">
+                  <strong>Fundraising Goal:</strong>
+                  <span id="successGoal"></span>
+                </div>
+                <div class="detail-item">
+                  <strong>Campaign ID:</strong>
+                  <span id="successCampaignId"></span>
+                </div>
+              </div>
+
+              <div class="action-buttons">
+                <a href="/index.html" class="btn-primary">View on Homepage</a>
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="window.print()"
+                >
+                  Print Certificate
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        &copy; 2025 CharityHub. All rights reserved. | Empowering positive
+        change through collective action.
+      </p>
+    </footer>
+
+    <script src="/js/raise-funds.js"></script>
+  </body>
+</html>
