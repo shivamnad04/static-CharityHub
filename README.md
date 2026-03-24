@@ -80,18 +80,7 @@ CharityHub is a modern, user-friendly charitable giving platform that empowers i
 
 2. **Open in browser**
    - Simply open `index.html` in your web browser
-   - Or use a local server for best experience:
 
-     ```bash
-     # Using Python 3
-     python -m http.server 8000
-
-     # Using Python 2
-     python -m SimpleHTTPServer 8000
-
-     # Using Node.js (http-server)
-     npx http-server
-     ```
 
 3. **Navigate the site**
    - Home page with trending causes
@@ -168,57 +157,6 @@ The platform supports the following categories:
 | 🏠    | Housing     | Shelter and housing initiatives  |
 | 👨‍👩‍👧‍👦    | Community   | Community development            |
 | 💚    | General     | General charitable causes        |
-
-## 🎨 Design System
-
-### Color Palette
-
-- **Primary**: #667eea (Purple)
-- **Secondary**: #764ba2 (Dark Purple)
-- **Background**: #f8f9fa (Light Gray)
-- **Text**: #333 (Dark Gray)
-- **Accent**: #4caf50 (Green - for success)
-
-### Typography
-
-- **Font Family**: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif
-- **Primary Size**: 1rem (16px)
-- **Heading Sizes**: 1.2rem - 3rem
-
-### Responsive Breakpoints
-
-- **Desktop**: 1200px
-- **Tablet**: 768px
-- **Mobile**: 480px
-
-## 📊 Sample Data
-
-The platform comes with 6 sample causes:
-
-1. **Clean Water Initiative** - 🌍 Goal: $50,000 | Raised: $32,000
-2. **Education for All** - 📚 Goal: $100,000 | Raised: $78,500
-3. **Healthcare Access** - 🏥 Goal: $75,000 | Raised: $45,200
-4. **Environmental Conservation** - 🌱 Goal: $60,000 | Raised: $41,300
-5. **Hunger Relief Program** - 🍲 Goal: $40,000 | Raised: $28,900
-6. **Housing for Homeless** - 🏠 Goal: $80,000 | Raised: $55,600
-
-**Total Impact**: $2.5M+ donated | 100K+ lives impacted | 15K+ active donors
-
-## 🔧 Technical Stack
-
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES6+)
-- **Storage**: Browser localStorage API
-- **Architecture**: Client-side Single Page Application (SPA)
-- **Data Format**: JSON
-- **No Dependencies**: Pure vanilla implementation, no frameworks or libraries
-
-## 📱 Browser Compatibility
-
-- ✅ Chrome (latest)
-- ✅ Firefox (latest)
-- ✅ Safari (latest)
-- ✅ Edge (latest)
-- ✅ Mobile browsers
 
 ## 🌐 Project Structure
 
