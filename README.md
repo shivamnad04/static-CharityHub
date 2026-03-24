@@ -319,22 +319,6 @@ Feel free to fork, modify, and improve this project! Some great ways to contribu
 
 This project is open source and available under the MIT License.
 
-## 📧 Contact & Support
-
-**Email**: [support@charityhub.com](mailto:support@charityhub.com)
-
-**Phone**: +1 (234) 567-890
-
-**Address**: 123 Charity Lane, Compassion City, CC 12345
-
-**Business Hours**: Monday - Friday, 9:00 AM - 6:00 PM
-
-## 🌍 Our Mission
-
-At CharityHub, we believe that **small acts of kindness create big waves of change**. Our mission is to democratize philanthropy by creating a platform where anyone can support causes they care about, raise funds for meaningful initiatives, and make a real difference in the world.
-
----
-
 **Made with ❤️ by CharityHub Team**
 
 _Last Updated: March 25, 2026_
